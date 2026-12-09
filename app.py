@@ -51,5 +51,6 @@ def excluir(task_id):
 
 if __name__ == "__main__":
     inicializar_banco()
+    # nosec B104: binding necessário para acesso externo via Docker.
     app.run(host="0.0.0.0", port=5000, debug=False)
 
