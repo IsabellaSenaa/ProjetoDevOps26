@@ -1,9 +1,17 @@
+
 FROM python:3.12-slim
 
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+
+
+# Atualiza todos os pacotes do sistema operacional
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 
@@ -16,3 +24,4 @@ COPY templates/ ./templates/
 EXPOSE 5000
 
 CMD ["python", "app.py"]
+
