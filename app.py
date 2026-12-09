@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
+from prometheus_flask_exporter import PrometheusMetrics
 
 from src.database import inicializar_banco
 from src.tasks import (
@@ -11,6 +12,11 @@ from src.tasks import (
 
 app = Flask(__name__)
 
+metrics = PrometheusMetrics(app)
+
+@app.route("/health")
+def health():
+    return {"status": "ok"}, 200
 
 @app.route("/")
 def index():

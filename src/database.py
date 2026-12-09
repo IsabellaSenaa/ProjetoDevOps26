@@ -1,13 +1,18 @@
 import sqlite3
 import os
 
-
 DATABASE = os.getenv("DATABASE_PATH", "tasks.db")
 
 
 def conectar():
+    diretorio = os.path.dirname(DATABASE)
+
+    if diretorio:
+        os.makedirs(diretorio, exist_ok=True)
+
     conexao = sqlite3.connect(DATABASE)
     conexao.row_factory = sqlite3.Row
+
     return conexao
 
 
