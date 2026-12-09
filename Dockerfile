@@ -1,4 +1,3 @@
-
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -6,14 +5,10 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Atualiza os pacotes do sistema com correções de segurança
+# Atualiza todos os pacotes do sistema operacional
 RUN apt-get update && \
-    apt-get install --only-upgrade -y --no-install-recommends \
-        openssl \
-        openssl-provider-legacy \
-        ncurses-base \
-        ncurses-bin \
-        util-linux && \
+    apt-get upgrade -y && \
+    apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
@@ -27,3 +22,4 @@ COPY templates/ ./templates/
 EXPOSE 5000
 
 CMD ["python", "app.py"]
+
