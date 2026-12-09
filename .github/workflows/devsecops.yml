@@ -38,7 +38,7 @@ jobs:
         run: pip-audit -r requirements.txt
 
       - name: Construir imagem Docker
-        run: docker build -t taskflow:security .
+        run: docker build --pull --no-cache -t taskflow:security .
 
       - name: Analise de vulnerabilidades da imagem
         uses: aquasecurity/trivy-action@v0.36.0
