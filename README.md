@@ -294,3 +294,57 @@ Os documentos complementares estão disponíveis na pasta `docs/`:
 - `TESTES_ENTREGA_02.md` — procedimentos de validação;
 - `ROLLBACK.md` — procedimento de recuperação de versão.
 
+**Etapa:** Entrega 3 — Pipeline Completo,
+DevSecOps e Observabilidade
+
+## Pipeline DevSecOps
+
+O projeto utiliza GitHub Actions para automatizar
+verificações de segurança.
+
+As ferramentas utilizadas são:
+
+- Bandit: análise estática de código Python (SAST).
+- pip-audit: análise de vulnerabilidades nas dependências.
+- Trivy: escaneamento da imagem Docker.
+- Pytest: execução dos testes automatizados.
+
+As verificações são executadas automaticamente
+em Push e Pull Requests.
+
+## Observabilidade
+
+O TaskFlow utiliza Prometheus, Grafana e cAdvisor
+para monitoramento da aplicação e da infraestrutura.
+
+O Prometheus coleta métricas da aplicação Flask
+e dos contêineres Docker.
+
+O Grafana apresenta os dados em um dashboard
+com indicadores de:
+
+- Latência das requisições;
+- Taxa de erros HTTP;
+- Tráfego de requisições;
+- Consumo de CPU;
+- Consumo de memória.
+
+Os logs da aplicação podem ser consultados
+por meio do Docker Compose.
+
+## Fluxo DevOps
+
+O fluxo de integração e entrega contínua funciona
+da seguinte maneira:
+
+1. Desenvolvedor realiza alterações no código.
+2. Commit é enviado ao GitHub.
+3. GitHub Actions executa os testes.
+4. Bandit realiza análise estática.
+5. pip-audit verifica as dependências.
+6. Trivy analisa a imagem Docker.
+7. Uma tag de versão aciona a pipeline de CD.
+8. A imagem é publicada no GHCR.
+9. A aplicação é executada em homologação.
+10. Prometheus coleta as métricas.
+11. Grafana apresenta os indicadores.
